@@ -141,15 +141,22 @@ En lugar de desactivar la cámara por coordenadas (lo que fallaría si hubiese o
 ### 1. Trayectoria en Espiral y Entorno 3D (Gazebo)
 El dron abandona el barco en `(0, 0)`, alcanza `(35, -35)` y describe la espiral de Arquímedes sobre el grupo de náufragos manteniendo `Yaw = 0`:
 
-[▶ Simulación en Gazebo](docs/simulation_spiral.mp4)
+
+https://github.com/user-attachments/assets/64b197f8-4a54-41c7-a4b2-5c911c0104ea
+
+
 ### 2. Visualización en `WebGUI` (Filtro Anti-Barco vs. Detección)
 * **Sobre embarcación:** Al despegar o cruzar sobre un casco, `WebGUI` muestra en naranja `BARCO / CUBIERTA (X% agua) - IGNORANDO`.
 * **En mar abierto:** Al centrar una víctima, `WebGUI` confirma en verde `VICTIMA DETECTADA (angle deg)`.
 
 
-[▶ Detección en WebGUI: barco](docs/webgui_detection_barco.mp4)
+https://github.com/user-attachments/assets/495be3b8-9dcb-47e6-b8e6-24a5d6928fed
 
-[▶ Detección en WebGUI: persona](docs/webgui_detection_persona.mp4)
+
+
+https://github.com/user-attachments/assets/a0237830-a364-4646-979b-d1ada0944a29
+
+
 
 ### 3. Salida Real en Consola y Resumen de Rescate
 Resultado obtenido tras completar una misión íntegra con los 6 supervivientes localizados sin falsos positivos:
