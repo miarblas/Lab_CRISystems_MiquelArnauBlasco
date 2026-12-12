@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "75de0a9649c78334",
+        "id": "a06a75ea8c996c1e",
         "type": "tabs",
         "children": [
           {
-            "id": "b8311108d6d7aec8",
+            "id": "8cabbd00eeffd966",
             "type": "leaf",
             "state": {
               "type": "empty",
@@ -182,8 +182,9 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "b8311108d6d7aec8",
+  "active": "8cabbd00eeffd966",
   "lastOpenFiles": [
+    "file:/Users/miquelarnaublasco/Documents/Obsidian Vault/test-cli.md",
     "00 - Índice.md",
     "media/demo_pd_adaptativo.mp4",
     "02 - Visión artificial.md",
