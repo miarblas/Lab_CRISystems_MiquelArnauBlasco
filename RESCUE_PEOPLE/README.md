@@ -100,7 +100,7 @@ r(\theta) = b \cdot \theta, \qquad b = \frac{d}{2\pi}
 $$
 
 
-* **Cobertura y solapamiento:** A `3.5 m` de altitud, el campo de visión (FOV) de la cámara ventral abarca aproximadamente `3.6 m` de ancho en la superficie del agua. Fijando $\text{SPIRAL\_SPACING} = 3.2\text{ m}$, cada vuelta solapa ligeramente con la anterior, asegurando que ningún superviviente quede entre anillos.
+* **Cobertura y solapamiento:** A `3.5 m` de altitud, el campo de visión (FOV) de la cámara ventral abarca aproximadamente `3.6 m` de ancho en la superficie del agua. Fijando `SPIRAL_SPACING = 3.2` m,  cada vuelta solapa ligeramente con la anterior, asegurando que ningún superviviente quede entre anillos.
 * **Paso de arco constante ($\Delta s$):** Incrementar $\theta$ de forma constante provocaría puntos excesivamente densos en el centro y muy dispersos en el exterior. Para mantener una separación lineal uniforme de $\Delta s = 1.0\text{ m}$ entre waypoints consecutivos, el paso angular se adapta dinámicamente al radio actual:
 
 
