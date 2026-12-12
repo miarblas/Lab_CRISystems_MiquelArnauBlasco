@@ -26,13 +26,13 @@
 ## 📁 Estructura del Repositorio
 
 ```text
-drone-rescue-people/
-├── rescue_people.py      # Código fuente principal (control, navegación y visión)
+RESCUE_PEOPLE/
+├── code.py      # Código fuente principal (control, navegación y visión)
 ├── README.md             # Documentación técnica del proyecto
 └── docs/                 # Recursos multimedia para la memoria
-    ├── simulation_spiral.png
-    ├── terminal_output.png
-    └── webgui_detection.png
+    ├── simulation_spiral.mp4
+    ├── webgui_detection_barco.mp4
+    └── webgui_detection_persona.mp4
 ```
 
 ---
@@ -94,20 +94,26 @@ El comportamiento autónomo del dron está gobernado por una máquina de estados
 
 Para garantizar una cobertura exhaustiva desde el punto más probable del naufragio hacia el exterior sin dejar zonas sin explorar, se genera una **espiral de Arquímedes** definida en coordenadas polares:
 
+
 $$
-r(\theta) = b \cdot \theta, \qquad b = \frac{\text{SPIRAL\_SPACING}}{2\pi}
+r(\theta) = b \cdot \theta, \qquad b = \frac{d}{2\pi}
 $$
+
 
 * **Cobertura y solapamiento:** A `3.5 m` de altitud, el campo de visión (FOV) de la cámara ventral abarca aproximadamente `3.6 m` de ancho en la superficie del agua. Fijando $\text{SPIRAL\_SPACING} = 3.2\text{ m}$, cada vuelta solapa ligeramente con la anterior, asegurando que ningún superviviente quede entre anillos.
 * **Paso de arco constante ($\Delta s$):** Incrementar $\theta$ de forma constante provocaría puntos excesivamente densos en el centro y muy dispersos en el exterior. Para mantener una separación lineal uniforme de $\Delta s = 1.0\text{ m}$ entre waypoints consecutivos, el paso angular se adapta dinámicamente al radio actual:
+
 
 $$
 \Delta \theta = \frac{\Delta s}{\max(r, 0.8)}
 $$
 
+
+
 $$
 x_{\text{target}} = x_c + (b \cdot \theta)\cos(\theta), \qquad y_{\text{target}} = y_c + (b \cdot \theta)\sin(\theta)
 $$
+
 
 ### 3.4. Pipeline de Visión Artificial (Resolución de Falsos Positivos)
 
@@ -135,14 +141,15 @@ En lugar de desactivar la cámara por coordenadas (lo que fallaría si hubiese o
 ### 1. Trayectoria en Espiral y Entorno 3D (Gazebo)
 El dron abandona el barco en `(0, 0)`, alcanza `(35, -35)` y describe la espiral de Arquímedes sobre el grupo de náufragos manteniendo `Yaw = 0`:
 
-![Simulación en Gazebo](docs/simulation_spiral.mp4)
-
+[▶ Simulación en Gazebo](docs/simulation_spiral.mp4)
 ### 2. Visualización en `WebGUI` (Filtro Anti-Barco vs. Detección)
 * **Sobre embarcación:** Al despegar o cruzar sobre un casco, `WebGUI` muestra en naranja `BARCO / CUBIERTA (X% agua) - IGNORANDO`.
 * **En mar abierto:** Al centrar una víctima, `WebGUI` confirma en verde `VICTIMA DETECTADA (angle deg)`.
 
-![Detección en WebGUI Barco](docs/webgui_detection_barco.mp4)
-![Detección en WebGUI Persona](docs/webgui_detection_barco.mp4)
+
+[▶ Detección en WebGUI: barco](docs/webgui_detection_barco.mp4)
+
+[▶ Detección en WebGUI: persona](docs/webgui_detection_persona.mp4)
 
 ### 3. Salida Real en Consola y Resumen de Rescate
 Resultado obtenido tras completar una misión íntegra con los 6 supervivientes localizados sin falsos positivos:
