@@ -7,7 +7,7 @@
 
 ---
 
-## 📑 Tabla de Contenidos
+## Tabla de Contenidos
 
 1. [Estructura del Repositorio](#-estructura-del-repositorio)
 2. [Instrucciones de Instalación y Ejecución](#-instrucciones-de-instalación-y-ejecución)
