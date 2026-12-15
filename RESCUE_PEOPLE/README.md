@@ -1,4 +1,4 @@
-# 🚁 Autonomous Maritime Search & Rescue Drone (Unibotics)
+# Autonomous Maritime Search & Rescue Drone (Unibotics)
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python&logoColor=white)
 ![OpenCV](https://img.shields.io/badge/OpenCV-4.x-green?logo=opencv&logoColor=white)
@@ -23,7 +23,7 @@
 
 ---
 
-## 📁 Estructura del Repositorio
+## Estructura del Repositorio
 
 ```text
 RESCUE_PEOPLE/
@@ -37,7 +37,7 @@ RESCUE_PEOPLE/
 
 ---
 
-## 🚀 Instrucciones de Instalación y Ejecución
+## Instrucciones de Instalación y Ejecución
 
 ### Pasos para Ejecutar la Simulación
 1. Accede al ejercicio **Drone Rescue People** dentro de Unibotics y espera a que el mundo de Gazebo y la terminal web inicialicen correctamente (`HAL initializing`).
@@ -48,7 +48,7 @@ RESCUE_PEOPLE/
 
 ---
 
-## 🧠 Cómo Funciona: Arquitectura y Algoritmos
+## Cómo Funciona: Arquitectura y Algoritmos
 
 ### 3.1. Percepción Cenital y Control sin Yaw
 A diferencia de las aproximaciones basadas en cámara frontal, este sistema opera **exclusivamente con la cámara ventral o inferior del dron(`HAL.get_ventral_image()`)** apuntando perpendicularmente hacia la superficie marina:
@@ -136,7 +136,7 @@ En lugar de desactivar la cámara por coordenadas (lo que fallaría si hubiese o
 
 ---
 
-## 📸 Ejemplos de Ejecución y Capturas de Pantalla
+## Ejemplos de Ejecución y Capturas de Pantalla
 
 ### 1. Trayectoria en Espiral y Entorno 3D (Gazebo)
 El dron abandona el barco en `(0, 0)`, alcanza `(35, -35)` y describe la espiral de Arquímedes sobre el grupo de náufragos manteniendo `Yaw = 0`:
@@ -184,7 +184,7 @@ Víctima 6: X = 38.39 m, Y = -28.95 m
 
 ---
 
-## 📊 Análisis de Rendimiento y Métricas
+## Análisis de Rendimiento y Métricas
 
 ### Comparativa Antes vs. Después del Filtrado Multi-Espacio
 
@@ -202,7 +202,7 @@ Víctima 6: X = 38.39 m, Y = -28.95 m
 
 ---
 
-## ⚙️ Parámetros de Configuración
+## Parámetros de Configuración
 
 Todos los hiperparámetros del sistema están centralizados en la cabecera del script para facilitar su ajuste según las condiciones de visibilidad o dimensiones del escenario:
 
@@ -218,9 +218,3 @@ Todos los hiperparámetros del sistema están centralizados en la cabecera del s
 | `MIN_WATER_RATIO` | `0.70` | `% (0-1)` | Porcentaje mínimo de píxeles de mar exigido para validar el frame. |
 
 ---
-
-## 🔮 Posibles Mejoras Futuras
-
-* **Centrado fino sobre la víctima (Visual Servoing):** Al detectar una cara en el borde del encuadre, realizar un breve ajuste de posición para centrar el rostro en el píxel `(W/2, H/2)` de la cámara ventral antes de registrar la coordenada, reduciendo el error de localización a `< 0.2 m`.
-* **Control continuo por velocidad (`HAL.set_cmd_vel`):** Sustituir los waypoints discretos por un controlador proporcional de velocidad tangencial y radial para suavizar la trayectoria de la espiral y reducir el tiempo total de vuelo.
-* **Conversión automática GPS $\rightarrow$ UTM:** Integrar la librería `utm` para calcular automáticamente `SEARCH_CENTER` a partir de coordenadas geográficas `(lat, lon)` reales del buque y de la baliza de emergencia.
